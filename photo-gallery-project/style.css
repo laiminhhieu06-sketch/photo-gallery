@@ -1,0 +1,274 @@
+/* =========================
+   1. Thiết lập chung
+   ========================= */
+
+:root {
+  color-scheme: light;
+  --page-bg: #f4f7fb;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #536176;
+  --accent: #176b5b;
+  --border: #d8e0e9;
+  --shadow: 0 12px 30px rgba(23, 32, 51, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.7rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  background: var(--text);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* =========================
+   2. Phần đầu trang
+   ========================= */
+
+.site-header,
+main,
+.site-footer {
+  width: 92%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.site-header {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.3rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.intro {
+  max-width: 42rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* =========================
+   3. Thư viện ảnh - Mobile
+   Mặc định: một cột, khoảng cách 10px
+   ========================= */
+
+.gallery-section {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.photo-count {
+  margin-bottom: 0.15rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gallery-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.gallery-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.gallery-card figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.7rem;
+  padding: 1rem;
+}
+
+.number {
+  grid-row: span 2;
+  align-self: start;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.caption-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.caption-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   4. Tablet: từ 772px
+   Hai cột, ảnh tròn, ảnh cuối chiếm hai cột
+   ========================= */
+
+@media screen and (min-width: 772px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+
+  .gallery-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-card:last-child img {
+    width: 70%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+/* =========================
+   5. Màn hình lớn: từ 992px
+   Mỗi ảnh thứ ba chiếm hai cột, ảnh không bo góc
+   ========================= */
+
+@media screen and (min-width: 992px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gallery-card img {
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+
+  .gallery-card:nth-child(3n) {
+    grid-column: span 2;
+  }
+
+  .gallery-card:nth-child(3n) img {
+    aspect-ratio: 16 / 7;
+  }
+
+  .gallery-card:last-child img {
+    width: 100%;
+  }
+}
+
+/* =========================
+   6. Chế độ tối theo thiết lập thiết bị
+   ========================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #111827;
+    --surface: #1f2937;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #f4d66d;
+    --border: #000000;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  }
+
+  .gallery-card img {
+    border-color: #000000;
+  }
+}
+
+/* =========================
+   7. Giảm chuyển động nếu người dùng yêu cầu
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
